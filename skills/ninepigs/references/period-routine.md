@@ -94,7 +94,7 @@ for Mom") is a comment on the row, with the member's chosen destination.
 
 `approve_import` with the batch and the row ids (or the mappings riding along) and `dry_run`
 first. Read `effects` per transaction: the period it lands in, the bill it settles and what
-remains of it, an `overspent_amount` on a budget. Mapping a row can attach a bill to it; check
+remains of it, and an `overspent_amount`: the part its category's balance could not cover. Mapping a row can attach a bill to it; check
 every row's `occurrence_id` against what the row is (a restaurant charge does not pay a streaming
 bill) and clear a wrong one with `occurrence_id: null` — its schedule goes with it — before
 approving. A `skipped` spend row named no plan: map its budget or `unplanned: true`. An effect the

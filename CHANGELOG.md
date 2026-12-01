@@ -3,6 +3,12 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
+## 0.1.20
+
+- A budget has one `remaining`, read by the household's own setting, and `set_aside` for bills due and
+  not paid.
+- `overspent_amount` is the part of a purchase its category's balance could not cover.
+
 ## 0.1.19 — 2026-11-18
 
 - `undo_close` takes back the latest close while nothing is recorded in the period it opened;
