@@ -46,7 +46,7 @@ key and body within 24 hours replays the first answer instead of writing again.
 | `update_transaction`, `delete_transaction` | `PATCH /transactions/{id}`, `DELETE /transactions/{id}` |
 | `find_transactions` | `GET /transactions?search=…&date_from=…&user_id=…&kind=…&status=unplanned\|overspent` |
 | `summarize_spending` | `GET /transactions/summary?date_from=…&date_to=…&group_by=category\|member\|month\|kind` |
-| `get_budget_status` | `GET /periods/current/budget` — "how much is left" is `totals.spending.redistributed.remaining` |
+| `get_budget_status` | `GET /periods/current/budget` — "how much is left" is `totals.spending.remaining`; `set_aside` is bills due and not paid |
 | `list_schedules`, `create_schedule`, `update_schedule` | `GET /schedules`, `POST /schedules`, `PATCH /schedules/{id}` (`end_date` ends one; a new `amount` needs `effective_from`) |
 | `amount_change_options` | `GET /schedules/{id}/amount-change-options` |
 | `update_schedule` with `undo_amount_change` | `DELETE /schedules/{id}/amount-change` |
