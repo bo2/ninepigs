@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ninepigs MCP server connected (https://api.ninepigs.com/mcp), or Python 3 with network access for scripts/ninepigs.py.
 metadata:
   author: ninepigs
-  version: "0.1.20"
+  version: "0.1.21"
 ---
 
 # Ninepigs
@@ -106,8 +106,11 @@ screen.
 
 ## Money questions
 
-`get_budget_status` for "how are we doing" and "how much is left" (`remaining` is the
-answer; it follows the household's setting); `summarize_spending` by category, member or month for totals;
+`get_budget_status` for "how are we doing" and "how much is left". Budgets hold the money; a
+category only groups budgets and bills. A budget's `left` is the answer, following the household's
+setting (budgets with money to spare cover the ones over, in proportion). Bills sit outside that:
+paid or to pay, and `bills_net` says how the paid ones came in against plan. Spending no budget or
+bill planned is on the household's Unplanned budget, which keeps each row's category. `summarize_spending` by category, member or month for totals;
 `find_transactions` for "what was that charge"; `get_fund_status` for goals and their projected
 dates; `get_fund_statement` for how a fund got to its balance, with what a period close paid in and
 money moved between funds, which `find_transactions` does not list; `list_bills` for what is due.

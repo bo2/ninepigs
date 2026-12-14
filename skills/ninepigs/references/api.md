@@ -46,7 +46,7 @@ key and body within 24 hours replays the first answer instead of writing again.
 | `update_transaction`, `delete_transaction` | `PATCH /transactions/{id}`, `DELETE /transactions/{id}` |
 | `find_transactions` | `GET /transactions?search=…&date_from=…&user_id=…&kind=…&status=unplanned\|overspent` |
 | `summarize_spending` | `GET /transactions/summary?date_from=…&date_to=…&group_by=category\|member\|month\|kind` |
-| `get_budget_status` | `GET /periods/current/budget` — "how much is left" is `totals.spending.remaining`; `set_aside` is bills due and not paid |
+| `get_budget_status` | `GET /periods/current/budget` — "how much is left" is each budget's `left` in `budgets` (`totals.spending.remaining` across them all); `bills` are paid or to pay, `bills_net` the paid ones against plan; `set_aside` is bills due and not paid |
 | `list_schedules`, `create_schedule`, `update_schedule` | `GET /schedules`, `POST /schedules`, `PATCH /schedules/{id}` (`end_date` ends one; a new `amount` needs `effective_from`) |
 | `amount_change_options` | `GET /schedules/{id}/amount-change-options` |
 | `update_schedule` with `undo_amount_change` | `DELETE /schedules/{id}/amount-change` |
@@ -59,7 +59,7 @@ key and body within 24 hours replays the first answer instead of writing again.
 | custody (no tool) | `GET` / `PATCH /household` `{"custody": "pooled"\|"by_keeper", "default_keeper_id"}` — owner only |
 | `create_category` | `POST /categories` |
 | `list_debts`, `create_debt` | `GET /debts` (`closed=true` for the closed), `POST /debts` `{"name", "opening_amount"?}`, `PATCH /debts/{id}`; a loan names one with `debt_id`, and `GET /transactions?debt_id=…` (or `none`) lists its loans |
-| `delete_category` | `--dry-run DELETE /categories/{id}` first: a category its live schedules still plan bills in needs each one ended (`end_schedule_ids`) or moved (`move_schedule_ids` with `move_schedules_to`); ask the person per schedule, then send them. One anything is filed under is archived (its transactions keep it), an empty one is deleted for good; `result` says which. Transactions never move. `GET /categories/{id}/references` lists the live schedules |
+| `delete_category` | `--dry-run DELETE /categories/{id}` first: a category its live schedules still plan bills in needs each one ended (`end_schedule_ids`) or moved (`moves`: `[{"schedule_id", "category_id"}]`, each to its own category); ask the person per schedule, then send them all at once: one left out changes nothing. Other cannot be archived. One anything is filed under is archived (its transactions keep it), an empty one is deleted for good; `result` says which. Transactions never move. `GET /categories/{id}/references` lists the live schedules |
 | `restore_category` | `GET /categories?archived=true`, then `POST /categories/{id}/restore` — back in the pickers, last in the order; ended or moved schedules stay as they are |
 | what changed | `GET /activity?since=…&api_token_id=…` |
 
