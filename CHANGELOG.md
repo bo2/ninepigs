@@ -3,6 +3,16 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
+## 0.1.21 — 2026-12-14
+
+- Budgets hold the money; categories group budgets and bills. `get_budget_status` answers per budget
+  (`budgets[].left`), with `bills` (paid or to pay) and `bills_net`; categories no longer carry `remaining`.
+- Unplanned spending is on the household's Unplanned budget and keeps its category. Every household has
+  Other and Unplanned, which cannot be removed.
+- `overspent_amount` is the part of a purchase its budget's balance could not cover; bills and Unplanned
+  are never marked.
+- `delete_category` moves each live schedule to its own category (`moves`); Other cannot be archived.
+
 ## 0.1.20 — 2026-12-01
 
 - A budget has one `remaining`, read by the household's own setting, and `set_aside` for bills due and
