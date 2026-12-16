@@ -27,8 +27,8 @@ with no new rows.
 
 | Bank | Online banking | Quirk |
 |---|---|---|
-| BMO | `https://www1.bmo.com/banking/digital/accounts` | the credit card export leaves out pending rows: read them from the card's page and record them with `record_transaction` |
-| Scotiabank | `https://secure.scotiabank.com/accounts` | |
+| BMO | `https://www1.bmo.com/banking/digital/accounts` | each account's page has DOWNLOAD above its transactions. Chequing offers "Transactions between these dates"; the credit card offers "Since your last statement" or a statement date, not a day. Both dialogs pick the date range and the file format from native selects, which a scripted click may not open: set the select's value. The file downloads as `statement (n).csv`. The credit card export leaves out pending rows: read them from the card's page and record them with `record_transaction` |
+| Scotiabank | `https://secure.scotiabank.com/accounts` | each account's page has Download → Download as CSV, exporting what the filter above the list shows: chequing's "Current statement period" and the card's "Current and last statement period" both reach back past a period's start. The card's page shows Current Balance and Pending separately: the close takes their sum when pending rows are recorded. A savings account the site does not display can still be on the bank's statement |
 
 **Otherwise** — no browser, or no member present to sign in (a scheduled run) — the member hands
 you the files in the conversation, or the notes say where they keep them.

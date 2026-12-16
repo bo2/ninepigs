@@ -39,7 +39,10 @@ Read the answer:
 
 - `statements[]` — each file's detected format and row count. A file the parser refused is not
   staged: see banks.md § When a file is refused.
-- `dropped.out_of_period` — rows before the period; expected. `dropped.after_period` — rows after
+- `dropped.out_of_period` — rows before the period; expected. A row dated in the days just before
+  the period that the household holds nowhere is staged instead, its `guess_reason` saying so: the
+  bank posted it after the last close, under the day it was made. It belongs to this period; record
+  it like any other row. `dropped.after_period` — rows after
   the end of a period that has ended (a household building its past periods); they are staged again
   once the next period opens.
 - Rows set aside in an earlier batch stage `ignored` again (`guess_source: set_aside`), with that
@@ -68,7 +71,7 @@ Decide each row in this order; the first rule that applies wins:
 | The row is… | Do |
 |---|---|
 | a move the notes say is not a transaction here — to or from an account the member chose to leave untracked, a card payment from chequing, the deposit side of a member-to-member transfer, a row the member enters by hand | `map_import_rows` with `status: ignored` and a comment naming the reason |
-| a payment of a bill the app did not match (amount differs from the plan, or paid late) — check `list_bills` with `status: unpaid` | map it with the bill's `occurrence_id`; the plan adjusts |
+| a payment of a bill the app did not match (amount differs from the plan, or paid late) — check `list_bills` with `status: overdue` (or `due`) | map it with the bill's `occurrence_id`; the plan adjusts |
 | a row whose precedents agree (two or more, one destination and plan, this member) | map it to that destination and plan; list it under "recorded from precedent" in your summary so the member can glance |
 | a counterparty or merchant the notes settle (e.g. "e-transfers to J. Smith are rent") | map it as the notes say |
 | a recurring charge with no schedule (a subscription, a new bill) | map it, and record it with `schedule_create` on the approve (`mode: bill`, `frequency`, `interval`, `amount`, and `schedule_item_id` naming the row when the approve records several) so the next period expects it |
@@ -80,6 +83,11 @@ next, and the app's `guess_source` stays `none` for a reason.
 
 A `dedup_possible` row (a near match in the ledger outside the three-day window) is a question
 only if the dates differ by more than a few days; otherwise confirm it as `status: duplicate`.
+A row the app matched to nothing can still be an entry's bank copy: a hand entry dated at purchase
+and posted days later, an amount the bank changed (exchange rate, a hold settling lower), one part
+of a split entry. Confirm it with `status: duplicate` and `matched_transaction_id` naming the entry
+(any part of a split), then correct the entry's amount to the bank's with `update_transaction`.
+Never set such a row aside instead: only a confirmed duplicate tells the close the entry is backed.
 A pair the app proposed but the notes contradict: `not_a_transfer` on the row splits it.
 
 Dedup compares one bank row with one ledger entry. A member's single hand entry for a purchase the
@@ -92,8 +100,9 @@ for Mom") is a comment on the row, with the member's chosen destination.
 
 ## 4. Record
 
-`approve_import` with the batch and the row ids (or the mappings riding along) and `dry_run`
-first. Read `effects` per transaction: the period it lands in, the bill it settles and what
+`approve_import` with the batch and the row ids (`row_ids`, or the mappings riding along as `rows`)
+and `preview` first. Rows the app would record on its own are not in `review_import`; list them with
+`include_ready` to check each one, or set it aside by its id, before the real write. Read `effects` per transaction: the period it lands in, the bill it settles and what
 remains of it, and an `overspent_amount`: the part its budget's balance could not cover (bills and Unplanned are never marked). Mapping a row can attach a bill to it; check
 every row's `occurrence_id` against what the row is (a restaurant charge does not pay a streaming
 bill) and clear a wrong one with `occurrence_id: null` — its schedule goes with it — before
@@ -143,7 +152,9 @@ close is undone first (step 6).
   closing balance from the account page.
 
 The answer is `unaccounted` per member: what their accounts moved that the records do not show.
-Near zero for everyone → the period is ready. Otherwise, in this order:
+Near zero for everyone → the period is ready. Otherwise start from `without_bank_row`: the period's
+entries no statement or bank-feed row stands behind, signed, for members whose banks are imported.
+The gap is usually a sum of some of them. Then, in this order:
 
 1. The notes' balance convention — a Ninepigs account that stands for two bank accounts needs
    both balances folded in (the commonest cause).
@@ -159,18 +170,25 @@ Near zero for everyone → the period is ready. Otherwise, in this order:
    that payment: ask the member whether it is still on its way or came back.
 5. A cash expense nobody recorded: the member's call.
 
+An entry in `without_bank_row` that the card shows neither posted nor pending — a phone capture, an
+entry from a bank feed — is not proof the charge never happened: banks post some charges days after
+the close, under the day they were made. Ask the member; unless they say it was cancelled or paid
+another way, pass it as pending (`pending_transaction_ids`) rather than deleting it. It joins the next
+period, where its bank row confirms it when it posts.
+
 Report the figure per member and what explains it; do not open the period on a figure the member
 has not accepted.
 
 ## 6. Close and open
 
 `open_period` with the next period's dates (the boundaries are in the notes; the new period starts
-the day the current one ends), the balances and confirmed `pending_transaction_ids` from step 5, `end_schedule_ids`
-for schedules the member said to end, and a `request_id`. It refuses (`conflict`, naming each batch
+the day the current one ends), the balances and confirmed `pending_transaction_ids` from step 5,
+`end_schedule_ids` for schedules the member said to end, and a `request_id`. It refuses (`conflict`, naming each batch
 and its count) while rows staged in the closing period wait for review: review them, or pass
 `discard_unreviewed` when the member says to drop them. Run `check_period` once more when
 anything changed since step 5: the real write answers only the new period, so the figures you
-report come from that last check.
+report come from that last check. With `preview` it changes nothing and answers what
+`check_period` would.
 
 **A close made on a wrong figure** — a balance misread, a pending payment missed — is taken back
 with `undo_close` while nothing is recorded in the new period: the closed period is open again, with
