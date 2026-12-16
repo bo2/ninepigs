@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ninepigs MCP server connected (https://api.ninepigs.com/mcp), or Python 3 with network access for scripts/ninepigs.py.
 metadata:
   author: ninepigs
-  version: "0.1.21"
+  version: "0.1.22"
 ---
 
 # Ninepigs
@@ -55,7 +55,7 @@ The full procedure, each step with its tool and inputs, is
 3. **Review** — `review_import` lists the rows a person must decide, each with precedents. Map
    the ones the notes or unanimous precedents settle; set aside (`ignored`) what the notes say is
    not a transaction here; turn the rest into questions.
-4. **Record** — `approve_import` as a dry run, check the effects (the period it lands in, a bill
+4. **Record** — `approve_import` with `preview`, check the effects (the period it lands in, a bill
    settled, an overspend), then approve with a request id. `complete_import` once nothing is
    pending.
 5. **Check** — `check_period` with each account's closing balance answers what each member has
@@ -92,8 +92,9 @@ screen.
 - Writes are recorded at once, for the whole household to see. Before recording on a
   member's behalf, confirm amount, date, destination and member — in the message that asks the
   questions, not row by row afterwards.
-- Preview first: `approve_import`, `record_transaction`, `settle_bill` and `open_period` take a
-  dry run that reports the effects without writing. Use it whenever the effect is not obvious.
+- Preview first: `approve_import`, `record_transaction`, `settle_bill` and `open_period` take
+  `preview`, which reports the effects without writing. Use it whenever the effect is not obvious.
+  A tool refuses an argument it does not take, naming the ones it does: fix the name, never drop it.
 - Give each intended write its own `request_id` and reuse it only to retry that write.
 - Recording by hand is checked against the rows waiting in import review and the recorded
   transactions: a likely match is refused as `possible_duplicate`, with the matches. A waiting row

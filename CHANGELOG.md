@@ -3,6 +3,21 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
+## 0.1.22 — 2026-12-16
+
+- A tool refuses an argument it does not take, naming the ones it does, instead of running as if it
+  were absent. A number sent where a decimal string is expected is taken as that string.
+- `open_period` takes `preview`. `review_import` with `include_ready` also lists the rows
+  `approve_import` would record on its own.
+- A row the app matched to nothing is confirmed as an entry's bank copy with `status: duplicate` and
+  `matched_transaction_id`; a row matched to one part of a split clears the whole split from
+  `still_in_transit`, and a card payment whose card row was confirmed this way is not `in_transit`.
+- `check_period` lists `without_bank_row`: the period's entries no statement or bank-feed row stands
+  behind. An unaccounted gap is usually a sum of some of them; one the card shows neither posted nor
+  pending is carried as pending, not deleted.
+- A row dated in the days just before the period that the household holds nowhere is staged for
+  review instead of dropped: a charge the bank posted after the last close.
+
 ## 0.1.21 — 2026-12-14
 
 - Budgets hold the money; categories group budgets and bills. `get_budget_status` answers per budget
