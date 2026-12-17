@@ -3,6 +3,13 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
+## 0.1.23 — 2026-12-17
+
+- A fund takes `tops_up_earlier_funds`, on `create_fund` and `update_fund`, savings included: at a
+  period close, the funds before it that got less than their amount limit take the rest from it. It
+  replaces `contribution_source`, which the app refuses, and is off for every fund until a member
+  turns it on. `contribution_amount` needs only its frequency and interval.
+
 ## 0.1.22 — 2026-12-16
 
 - A tool refuses an argument it does not take, naming the ones it does, instead of running as if it
