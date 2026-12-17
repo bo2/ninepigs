@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ninepigs MCP server connected (https://api.ninepigs.com/mcp), or Python 3 with network access for scripts/ninepigs.py.
 metadata:
   author: ninepigs
-  version: "0.1.22"
+  version: "0.1.23"
 ---
 
 # Ninepigs
@@ -155,7 +155,9 @@ personal fund gets its member as keeper (`update_fund` with `keeper`).
   `get_budget_status`; change it only when the member agrees.
 - Funds: `create_fund` for a new goal (`target_amount`, `target_date`), `update_fund` for its
   contribution, `close_fund` with `move_to_fund_id` when it is done; `transfer_between_funds`
-  moves money between them.
+  moves money between them. A fund that keeps getting less than its limit at a close can take the
+  rest from a fund after it in the order, savings included: set `tops_up_earlier_funds` on the fund
+  that gives. All of that fund's money may then be used, so ask the member first.
 
 ## Household notes
 
