@@ -67,8 +67,8 @@ dependencies, token in `NINEPIGS_API_TOKEN`). The API reference is at
 ## Versions
 
 The skill's version (`metadata.version` in `SKILL.md`) is this repository's release tag. The app
-reports the version it was tested against in `get_context`; an installed skill that reads a
-different one tells you to update. See [CHANGELOG.md](CHANGELOG.md).
+reports the version it was tested against in `get_context`, and the oldest one it still works
+with; an installed skill older than that tells you to update. See [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
