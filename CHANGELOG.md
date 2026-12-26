@@ -3,6 +3,23 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
+## 0.1.24 — 2026-12-26
+
+- A preview's answer opens with `preview: true` and gives no `id` for what it did not write.
+  `approve_import` counts a preview's rows under `would_create` and answers the batch as it stands;
+  `record_transaction` says in `would_refuse` whether the same call without `preview` would be
+  refused as a `possible_duplicate`.
+- Every list tool answers its rows under `data` with `next_cursor`: `review_import`,
+  `list_waiting_rows`, `list_imports`, `list_bank_connections`, `list_accounts`, `list_debts` and
+  `list_invites` as `find_transactions` already did.
+- `get_context` answers `skill.minimum_version`, the oldest skill the app works with, beside
+  `skill.version`, the one it was tested with. A skill stops only below the minimum; a scheduled
+  run below it updates the skill itself or stops and says so.
+- A call past the rate limit is refused as `rate_limited` with `retry_after` seconds, as a tool
+  error instead of a failed connection.
+- A scheduled run starts with `list_waiting_rows`. `find_transactions` finds an amount through
+  `search`.
+
 ## 0.1.23 — 2026-12-17
 
 - A fund takes `tops_up_earlier_funds`, on `create_fund` and `update_fund`, savings included: at a

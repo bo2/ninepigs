@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ninepigs MCP server connected (https://api.ninepigs.com/mcp), or Python 3 with network access for scripts/ninepigs.py.
 metadata:
   author: ninepigs
-  version: "0.1.23"
+  version: "0.1.24"
 ---
 
 # Ninepigs
@@ -20,8 +20,12 @@ opens the next. Every call acts inside the household of the token you hold.
 1. `get_context` — who you act as, the members, categories, funds, the current period, your
    token's scope, and `setup` — what setting the household up still needs. No household yet
    (`household_required`) or `setup` not empty → [references/onboarding.md](references/onboarding.md).
-   Its `skill.version` is the oldest skill version the app works with; when this file's
-   `metadata.version` is lower, tell the user to update the skill before going on.
+   Its `skill.minimum_version` is the oldest skill version the app works with; when this file's
+   `metadata.version` is lower, tell the user to update the skill before going on. A scheduled
+   run has nobody to tell: update the skill when its setup lets it and carry on, or stop there and
+   name the two versions in its report. It never works on from a skill below the minimum.
+   `skill.version` is the release the app was tested with: when only that one is higher, carry
+   on, and mention once that a newer skill exists.
 2. `read_notes` — the household's own conventions: which bank accounts each Ninepigs account
    stands for, who enters what by hand, who the e-transfer counterparties are, which merchants go
    where. Empty notes on a household that already has records → run the interview in
@@ -87,6 +91,10 @@ member is not available (a scheduled run), stop after staging and mapping the ce
 the batch open with the questions written out, and say so; the batch waits in the app's review
 screen.
 
+A scheduled run that only watches for new rows starts with `list_waiting_rows`: one call lists
+every row waiting on a person, whichever upload or linked bank brought it in, and an empty answer
+ends the run. It does not walk the batches.
+
 ## Writing
 
 - Writes are recorded at once, for the whole household to see. Before recording on a
@@ -95,6 +103,13 @@ screen.
 - Preview first: `approve_import`, `record_transaction`, `settle_bill` and `open_period` take
   `preview`, which reports the effects without writing. Use it whenever the effect is not obvious.
   A tool refuses an argument it does not take, naming the ones it does: fix the name, never drop it.
+- A preview records nothing. Its answer opens with `preview: true` and gives no `id` for what it
+  did not write; `approve_import` counts its rows under `would_create`, and `record_transaction`
+  says in `would_refuse` whether the write would be refused. Tell a member a row is recorded only
+  from the answer of the call without `preview`.
+- A list comes under `data`, with `next_cursor` for the next page. A refused call is a tool
+  error whose text opens with the error code: a script must fail on it, not read it as an empty
+  answer. `rate_limited` names `retry_after`: wait that many seconds and repeat the call.
 - Give each intended write its own `request_id` and reuse it only to retry that write.
 - Recording by hand is checked against the rows waiting in import review and the recorded
   transactions: a likely match is refused as `possible_duplicate`, with the matches. A waiting row
@@ -112,7 +127,8 @@ category only groups budgets and bills. A budget's `left` is the answer, followi
 setting (budgets with money to spare cover the ones over, in proportion). Bills sit outside that:
 paid or to pay, and `bills_net` says how the paid ones came in against plan. Spending no budget or
 bill planned is on the household's Unplanned budget, which keeps each row's category. `summarize_spending` by category, member or month for totals;
-`find_transactions` for "what was that charge"; `get_fund_status` for goals and their projected
+`find_transactions` for "what was that charge" (`search` takes an amount as well as words, so
+one call finds a charge by what it cost); `get_fund_status` for goals and their projected
 dates; `get_fund_statement` for how a fund got to its balance, with what a period close paid in and
 money moved between funds, which `find_transactions` does not list; `list_bills` for what is due.
 Answer in the household's currency with the period named. A transfer between members adds nothing
