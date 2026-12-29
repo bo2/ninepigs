@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ninepigs MCP server connected (https://api.ninepigs.com/mcp), or Python 3 with network access for scripts/ninepigs.py.
 metadata:
   author: ninepigs
-  version: "0.1.25"
+  version: "0.1.26"
 ---
 
 # Ninepigs
@@ -133,6 +133,19 @@ dates; `get_fund_statement` for how a fund got to its balance, with what a perio
 money moved between funds, which `find_transactions` does not list; `list_bills` for what is due.
 Answer in the household's currency with the period named. A transfer between members adds nothing
 to totals.
+
+"What should we change", and any advice, comes from complete calendar months, not from the days of
+an open period: `summarize_spending` by month, `earn` and `spend`, for the last three or more.
+
+- Give what is left in a normal month, as an amount. Keep apart, by name, what is not normal: a
+  one-off cost, and a month with an extra payday (pay every two weeks comes three times in some
+  months). Income less spending is "left over", never "spending".
+- Then name an amount: what the household can put aside each month, no more than a normal month
+  leaves and than the accounts can spare before the next bills. When they live on savings, say
+  instead how long the money lasts at a normal month's spending, one-offs left out.
+- What the notes say the household decided is settled ("no budget for shopping"): do not propose it
+  again, nor list it as a gap. Raise it only when something changed since, and say what.
+- When nothing needs changing, say so, still with the amount.
 
 "Who owes whom" is `get_settlement`. It has figures only when the household tracks where fund
 money sits (`custody` is `by_keeper` in `get_context`): each fund has a keeper whose accounts
