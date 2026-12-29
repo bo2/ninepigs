@@ -74,6 +74,13 @@ after each step. Confirm each write with the member before making it; the househ
    date. An opening balance found wrong later is fixed with `correct_opening_balance` while the
    period it was first given in is still open.
 
+6. **The money already there.** The accounts held money before the records began, and no fund holds it
+   yet: `drift` under `settlement` in `check_period` is that amount. Setup is not finished while it
+   is not `0.00`, though `setup` does not list it. Once the current period is open — not between the
+   past ones — ask the owner which fund the money belongs in (Savings unless they name another),
+   `absorb_drift` with `preview`, name the amount, and write it on their yes. To put it in more than
+   one fund, absorb it into Savings and move the parts with `transfer_between_funds`.
+
 ## Stage 3 — learn the household
 
 The notes are empty, so ask, in short messages, each one a member can answer in a minute:
@@ -148,5 +155,6 @@ periods built from them instead of an empty one opened today.
    (bills, budgets, each member's pay) and the funds the first month shows, as stage 2 step 4 and
    SKILL.md § Keeping plans current describe; they plan from the open period on. Earlier months
    keep the plan they closed with, which is none for the first.
-5. **The current period** is the last one opened, ending on the next expected payday. Its rows are
-   imported as in the period routine.
+5. **The current period** is the last one opened, ending on the next expected payday. Once it is open,
+   put the money that was already there into a fund (stage 2 step 6). Its rows are imported as in the
+   period routine.

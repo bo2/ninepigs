@@ -14,6 +14,10 @@ with no compatibility window; a version here names the app build the skill was t
   what each insurance payment covers.
 - A bank file is sent once. The app keeps its rows from after an ended period, and `stage_statement`
   without `files` stages them once the next period opens.
+- Setup ends with the money the accounts already held: the agent asks which fund it belongs in and
+  puts it there with `absorb_drift`. After a close it names any `drift` left.
+- A recorded row the bank showed coming in stays money in when `update_transaction` makes it a
+  `transfer`.
 
 ## 0.1.24 — 2026-12-26
 

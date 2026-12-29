@@ -201,8 +201,12 @@ and the difference lands in the next close as unaccounted.
 
 Report: the closed period's net, the distributions into funds, and the new period's dates. Under
 custody, add the settlement the close leaves — `check_period`'s `settlement`: its `transfers`
-("Alice → Sam 120.00"), and its `drift` when that is not zero — so the period ends with who pays
-whom.
+("Alice → Sam 120.00") — so the period ends with who pays whom.
+
+Custody or not, a `drift` in `check_period`'s `settlement` that is not `0.00` means the funds and the
+accounts disagree by that much: money no fund holds yet, or a loss no fund could cover. Name it, and
+once the new period is open the owner can put it into a fund with `absorb_drift`
+([onboarding.md](onboarding.md), stage 2 step 6).
 
 ## 7. Write back
 
