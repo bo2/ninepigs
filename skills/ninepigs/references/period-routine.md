@@ -43,8 +43,9 @@ Read the answer:
   the period that the household holds nowhere is staged instead, its `guess_reason` saying so: the
   bank posted it after the last close, under the day it was made. It belongs to this period; record
   it like any other row. `dropped.after_period` — rows after
-  the end of a period that has ended (a household building its past periods); they are staged again
-  once the next period opens.
+  the end of a period that has ended (a household building its past periods). The app keeps them:
+  once the next period opens, call `stage_statement` with the `member` and no `files`. Never send
+  the same file again.
 - Rows set aside in an earlier batch stage `ignored` again (`guess_source: set_aside`), with that
   batch's comment. Undo one only when the member says it is a transaction after all.
 - Rows the app settled: `duplicate` (already in the ledger by hand), a `transfer` pair (two
@@ -120,7 +121,9 @@ check. A batch you cannot finish stays open in the app's review screen for the m
 
 `check_period` with the period's dates and every account's closing balance as the bank shows it
 on the period's last day (a credit account's balance is what is owed; cash accounts as the notes
-say, usually 0). Balances come from the member or from the bank's account page. They open the next
+say, usually 0). Balances come from the member or from the bank's account page, never worked out from
+the rows: the check would compare the rows with themselves. Say a period matches the bank only for
+the accounts whose balance came that way. They open the next
 period and are not corrected after the close (`correct_opening_balance` refuses them): read each
 from the bank, not from memory. A wrong one shows as unaccounted at the next close, unless the
 close is undone first (step 6).
@@ -198,8 +201,12 @@ and the difference lands in the next close as unaccounted.
 
 Report: the closed period's net, the distributions into funds, and the new period's dates. Under
 custody, add the settlement the close leaves — `check_period`'s `settlement`: its `transfers`
-("Alice → Sam 120.00"), and its `drift` when that is not zero — so the period ends with who pays
-whom.
+("Alice → Sam 120.00") — so the period ends with who pays whom.
+
+Custody or not, a `drift` in `check_period`'s `settlement` that is not `0.00` means the funds and the
+accounts disagree by that much: money no fund holds yet, or a loss no fund could cover. Name it, and
+once the new period is open the owner can put it into a fund with `absorb_drift`
+([onboarding.md](onboarding.md), stage 2 step 6).
 
 ## 7. Write back
 
