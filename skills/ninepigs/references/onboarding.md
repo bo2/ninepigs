@@ -132,9 +132,9 @@ periods built from them instead of an empty one opened today.
    correction of yours. When they cannot find a date's balances, start the history at the first date
    they can give every balance for.
 3. **Each past period, oldest first:**
-   1. `stage_statement` with every member's whole export. Staging a period that has ended keeps
-      only its own rows: `dropped.after_period` counts the later ones, and the same files are staged
-      again for the next period. Rows the previous period recorded stage as duplicates.
+   1. `stage_statement` with every member's whole export, once, for the first period. Staging a
+      period that has ended stages only its own rows and keeps the later ones, counted in
+      `dropped.after_period`. For each next period call it with the `member` and no `files`.
    2. Review and approve it as in [period-routine.md](period-routine.md) steps 3–4: every row
       decided and approved, `complete_import` done.
    3. `check_period` with each account's balance on the period's last day, as the member gave it.

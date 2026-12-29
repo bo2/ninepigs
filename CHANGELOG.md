@@ -12,6 +12,8 @@ with no compatibility window; a version here names the app build the skill was t
   just after a payday.
 - Setup asks at most five questions first, then the balances, then the rest as it comes up. It asks
   what each insurance payment covers.
+- A bank file is sent once. The app keeps its rows from after an ended period, and `stage_statement`
+  without `files` stages them once the next period opens.
 
 ## 0.1.24 — 2026-12-26
 

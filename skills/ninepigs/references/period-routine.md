@@ -43,8 +43,9 @@ Read the answer:
   the period that the household holds nowhere is staged instead, its `guess_reason` saying so: the
   bank posted it after the last close, under the day it was made. It belongs to this period; record
   it like any other row. `dropped.after_period` — rows after
-  the end of a period that has ended (a household building its past periods); they are staged again
-  once the next period opens.
+  the end of a period that has ended (a household building its past periods). The app keeps them:
+  once the next period opens, call `stage_statement` with the `member` and no `files`. Never send
+  the same file again.
 - Rows set aside in an earlier batch stage `ignored` again (`guess_source: set_aside`), with that
   batch's comment. Undo one only when the member says it is a transaction after all.
 - Rows the app settled: `duplicate` (already in the ledger by hand), a `transfer` pair (two
