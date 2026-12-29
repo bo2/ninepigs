@@ -120,7 +120,9 @@ check. A batch you cannot finish stays open in the app's review screen for the m
 
 `check_period` with the period's dates and every account's closing balance as the bank shows it
 on the period's last day (a credit account's balance is what is owed; cash accounts as the notes
-say, usually 0). Balances come from the member or from the bank's account page. They open the next
+say, usually 0). Balances come from the member or from the bank's account page, never worked out from
+the rows: the check would compare the rows with themselves. Say a period matches the bank only for
+the accounts whose balance came that way. They open the next
 period and are not corrected after the close (`correct_opening_balance` refuses them): read each
 from the bank, not from memory. A wrong one shows as unaccounted at the next close, unless the
 close is undone first (step 6).

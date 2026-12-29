@@ -3,6 +3,16 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
+## 0.1.25 — 2026-12-29
+
+- Every balance comes from the member or the bank's page, past periods included; none is worked back
+  from today's. The agent asks for them in one table.
+- The main income is the one that pays most per month: a pay every two weeks counts × 26 ÷ 12.
+- Calendar months end on their last day. A history starts on the statements' first day when they begin
+  just after a payday.
+- Setup asks at most five questions first, then the balances, then the rest as it comes up. It asks
+  what each insurance payment covers.
+
 ## 0.1.24 — 2026-12-26
 
 - A preview's answer opens with `preview: true` and gives no `id` for what it did not write.

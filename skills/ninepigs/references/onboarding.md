@@ -52,18 +52,23 @@ after each step. Confirm each write with the member before making it; the househ
    funds wait until the first one is closed ([§ Building the history](#building-the-history)).
 5. **The periods.** You set the period boundaries from the household's income; tell the owner
    what you chose and why, and change it when they override it. Don't ask for a length.
-   - **Each period ends on a payday** of the main regular income — the largest; with two members
-     paid on different cycles, the larger income's — on the day the bank posted it, and the next
-     period starts that same day. The day two periods share belongs to the closing period, so each
-     period's pay lands on its last day: the money the next period runs on. Lengths follow the
-     posted days, so a monthly salary gives periods of 28 to 35 days as weekends move it.
-   - **No regular income** in the statements: calendar months.
+   - **Each period ends on a payday** of the main regular income: the one that pays most **per
+     month**, not the largest single pay. Every two weeks is the pay × 26 ÷ 12, weekly × 52 ÷ 12:
+     1,500 every two weeks (3,250 a month) is more than 3,000 monthly. Keep to it when its cycle is
+     shorter than the bills'; a bill falls in whichever period its day does. The period ends on the
+     day the bank posted the pay, and the next period starts that same day. The day two periods
+     share belongs to the closing period, so each period's pay lands on its last day: the money the
+     next period runs on. Lengths follow the posted days, so a monthly salary gives periods of 28 to
+     35 days as weekends move it.
+   - **No regular income** in the statements: calendar months, each ending on the month's last day:
+     1 – 31 October, then 31 October – 30 November. Ending on the 1st would put that day's rent and
+     transfers in the month before.
    - **The current period** ends on the next expected payday. When the pay posts on another day,
      open the next period on the day it posted: `start_date` moves the current period's end with it.
    - With statements that cover past months, build those periods first: [§ Building the
-     history](#building-the-history). Otherwise ask each account's balance on the first day — for
-     a card, what was owed, positive — then `check_period` with every balance, confirm its figures,
-     and `open_period`.
+     history](#building-the-history). Otherwise ask each account's balance at the start of the first
+     day — for a card, what was owed, positive — then `check_period` with every balance, confirm its
+     figures, and `open_period`.
 
    An account added after this needs its `opening_balance`: its balance on the open period's start
    date. An opening balance found wrong later is fixed with `correct_opening_balance` while the
@@ -71,8 +76,18 @@ after each step. Confirm each write with the member before making it; the househ
 
 ## Stage 3 — learn the household
 
-The notes are empty, so ask — one message, every question in it, with the household's own
-names from `get_context` filled in:
+The notes are empty, so ask, in short messages, each one a member can answer in a minute:
+
+- **The first message: at most five questions**, and only those setup cannot start without — the
+  currency, which other accounts there are, whether the income and periods you read from the
+  statements are right, the counterparties of 3 below. List in a few lines what you will do unless
+  told otherwise (categories, bills, budgets), without a question for each.
+- **The second: the balances**, as one table to fill in
+  ([§ Building the history](#building-the-history), step 2).
+- **The rest when it comes up**: a merchant with its row in the first import, budgets and funds when
+  the first past period is closed.
+
+What the answers must cover by the end, with the household's own names from `get_context` filled in:
 
 1. **Accounts.** For each Ninepigs account: which bank account(s) does it stand for, and at
    which bank? Any bank account left untracked (no moves, or the member declined it)?
@@ -80,7 +95,9 @@ names from `get_context` filled in:
    import? For hand-entry members the import is mostly a reconciliation; for the others it is
    the main entry path.
 3. **Counterparties.** The people you e-transfer with regularly, and what those transfers are
-   (rent, a loan, a shared bill, a gift).
+   (rent, a loan, a shared bill, a gift). Every insurance payment too: what it covers (the car, the
+   home, a life), since the insurer's name does not say. File it with the other costs of what it
+   covers, so their total is whole.
 4. **Funds.** What each fund is for, and whether a particular store or site is always one
    member's or one fund's spending.
 5. **The period.** Confirm the boundaries you chose (step 5 of stage 2), and what cash accounts
@@ -103,21 +120,26 @@ periods built from them instead of an empty one opened today.
 1. **Choose the periods.** The last two or three complete periods the statements cover, with the
    boundaries from stage 2 step 5; say how many and their dates. The first period starts the day
    after a payday: started on one, it would hold two pays, the one on its first day and the one on
-   its last.
-2. **The first day's balances.** Ask each account's balance today, or read it from the bank's
-   account page, and work it back through the export: today's balance minus every row dated on or
-   after the first period's first day. Show the owner the figures and the rows they came from
-   before opening.
+   its last. When the statements begin within a few days after a payday, it starts on their first
+   day, so no row is left out.
+2. **The balances come from the member.** Never work one out from the rows or from today's balance:
+   the check would then compare the rows with themselves and always answer zero, and whatever no
+   file shows, such as savings interest, would vanish. Ask for all of them at once, as a table to
+   fill in: a line per account, a column for the start of the first day and one for the end of each
+   past period's last day. The bank's account page or monthly statement shows them. The accounts
+   with no export matter most: nothing else shows what they moved.
+   A figure that differs from what the export adds up to is a question to the member, never a
+   correction of yours. When they cannot find a date's balances, start the history at the first date
+   they can give every balance for.
 3. **Each past period, oldest first:**
    1. `stage_statement` with every member's whole export. Staging a period that has ended keeps
       only its own rows: `dropped.after_period` counts the later ones, and the same files are staged
       again for the next period. Rows the previous period recorded stage as duplicates.
    2. Review and approve it as in [period-routine.md](period-routine.md) steps 3–4: every row
       decided and approved, `complete_import` done.
-   3. `check_period` with each account's balance on the period's last day, worked back from today's
-      balance the same way: today's balance minus every row dated after that day. Each member's
-      unaccounted figure near zero means the month is complete; otherwise find the row, as in step 5
-      of the routine.
+   3. `check_period` with each account's balance on the period's last day, as the member gave it.
+      Each member's unaccounted figure near zero means the month is complete; otherwise find the
+      row, as in step 5 of the routine.
    4. `open_period` for the next period, with those balances. Never open the next period before the
       month is approved: `open_period` refuses (`conflict`, naming each batch) while the closing
       period has unreviewed rows. Pass `discard_unreviewed` only when the member says those rows are

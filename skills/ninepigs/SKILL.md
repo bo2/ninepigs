@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs the Ninepigs MCP server connected (https://api.ninepigs.com/mcp), or Python 3 with network access for scripts/ninepigs.py.
 metadata:
   author: ninepigs
-  version: "0.1.24"
+  version: "0.1.25"
 ---
 
 # Ninepigs
@@ -62,7 +62,7 @@ The full procedure, each step with its tool and inputs, is
 4. **Record** — `approve_import` with `preview`, check the effects (the period it lands in, a bill
    settled, an overspend), then approve with a request id. `complete_import` once nothing is
    pending.
-5. **Check** — `check_period` with each account's closing balance answers what each member has
+5. **Check** — `check_period` with each account's closing balance, given by the member, answers what each member has
    not recorded. Near zero for everyone means the period is ready; anything else is a
    transaction to find before closing.
 6. **Close and open** — `open_period`. Report the closed period's net and the fund distributions.
