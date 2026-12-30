@@ -3,7 +3,7 @@
 The skill and the `/api/v1` and MCP surface it runs on, by skill version. The API itself changes in place
 with no compatibility window; a version here names the app build the skill was tested against.
 
-## 0.1.26 — 2026-12-29
+## 0.1.26 — 2026-12-30
 
 - Advice is worked out from complete months, keeps one-off costs and extra paydays apart, and names an
   amount to put aside, or how long the money lasts for a household living on savings.
