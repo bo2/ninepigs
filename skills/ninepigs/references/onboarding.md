@@ -105,6 +105,9 @@ What the answers must cover by the end, with the household's own names from `get
    (rent, a loan, a shared bill, a gift). Every insurance payment too: what it covers (the car, the
    home, a life), since the insurer's name does not say. File it with the other costs of what it
    covers, so their total is whole.
+   Cash withdrawals too: does anyone write down what the cash goes on? A withdrawal is a
+   `transfer` to the member's own cash account, never a purchase you choose a category for. What
+   they do not write down shows as unaccounted when cash closes at 0; the notes say so.
 4. **Funds.** What each fund is for, and whether a particular store or site is always one
    member's or one fund's spending.
 5. **The period.** Confirm the boundaries you chose (step 5 of stage 2), and what cash accounts
@@ -112,7 +115,8 @@ What the answers must cover by the end, with the household's own names from `get
 6. **Exports.** Where the bank CSVs come from each period, or whether a member hands them over.
 
 Write the answers into the notes in the template's shape ([notes-template.md](notes-template.md))
-with `update_notes`, read them back to the member, and fix what they correct.
+with `update_notes`, read them back to the member, and fix what they correct. Write down what they
+turned down as well (a budget, a fund, an account), so no later conversation proposes it again.
 
 Then run the first import ([period-routine.md](period-routine.md)). With no precedents every
 row the app cannot settle is a question; group them per member as multiple choice from the
